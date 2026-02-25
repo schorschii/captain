@@ -411,11 +411,12 @@ def set_description(textview, summary, description):
 
         buffer.set_text(text)
 
-        # Make the summary bold
-        tag = buffer.create_tag(None, weight=Pango.Weight.BOLD)
-        iter = buffer.get_iter_at_offset(0)
-        (start, end) = iter.forward_search("\n", Gtk.TextSearchFlags.TEXT_ONLY, None)
-        buffer.apply_tag(tag , iter, end)
+        # Make the summary bold if it is not the only line
+        if(len(description) > 1):
+            tag = buffer.create_tag(None, weight=Pango.Weight.BOLD)
+            iter = buffer.get_iter_at_offset(0)
+            (start, end) = iter.forward_search("\n", Gtk.TextSearchFlags.TEXT_ONLY, None)
+            buffer.apply_tag(tag , iter, end)
     except Exception as e:
         print(e)
         buffer.set_text("")
